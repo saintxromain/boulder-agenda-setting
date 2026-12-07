@@ -1,6 +1,6 @@
 # aGenDa: Who Sets Boulder's Agenda? Town-Gown Issues in the News, at CU Boulder, and on City Council
 
-**Joshua Romain** · Final Project Proposal (revised) · INFO 4617 Web Data Science
+**Joshua Romain** · Final Project Proposal · INFO 4617 Web Data Science
 
 > This is my proposal from October 25, 2026, revised after Professor Keegan's comments. The main changes: I narrowed it to town-gown issues, added a filtering step, switched from pdfplumber to Datalab, switched from word counts to embeddings, added framing, wrote my hypotheses down first, and widened the years to 2016–2026.
 
