@@ -1,8 +1,8 @@
 # aGenDa: Who Sets Boulder's Agenda? Town-Gown Issues in the News, at CU Boulder, and on City Council
 
-**Joshua Romain** · Final Project Proposal · INFO 4617 Web Data Science
+**Joshua Romain** · Final Project Proposal (revised) · INFO 4617 Web Data Science
 
-> This is my proposal from October 25, 2026, revised after Professor Keegan's comments. The main changes: I narrowed it to town-gown issues, added a filtering step, switched from pdfplumber to Datalab, switched from word counts to embeddings, added framing, wrote my hypotheses down first, and widened the years to 2016–2026.
+> This is my proposal from October 25, 2026, revised after Professor Keegan's comments. The main changes: I narrowed it to town-gown issues, added a filtering step, switched from pdfplumber to Datalab, switched from word counts to Voyage AI embeddings, added framing, wrote my hypotheses down first, and widened the years to 2016–2026.
 
 ## 1. Research question
 
@@ -61,7 +61,7 @@ Eleven years of three sources is thousands of documents, so I narrow them down:
 4. **Spikes:** read the three biggest months by hand to see if the timing holds up.
 5. **Framing:** for each news article, how close it is to the council's language minus how close it is to CU's on the same theme, with bootstrap confidence intervals.
 
-Embeddings use the free OpenRouter model from lab 13 (`nvidia/nemotron-3-embed-1b:free`) for everything, since vectors from different models can't be compared.
+Embeddings use Voyage AI's `voyage-4-lite` model through OpenRouter, which is the embedding service Professor Keegan linked. I started with the free model from lab 13, but it was retired on November 23, 2026, and its replacement hit the free daily limit, so I switched to this paid one. Every item uses the same model, since vectors from different models can't be compared.
 
 ## 3. Ethics and feasibility
 
@@ -86,7 +86,8 @@ Embeddings use the free OpenRouter model from lab 13 (`nvidia/nemotron-3-embed-1
 **AI services**
 
 - Every Datalab and OpenRouter call is logged in `data/out/api_log.jsonl`, and each conversion's cost is in `data/out/datalab_manifest.csv`.
-- The notebook stops at $9 so I stay inside Datalab's $10 free credit.
+- The notebook stops at $9 so I stay inside Datalab's $10 free credit. Converting 188 sets of minutes (1,047 pages) cost about $4.17.
+- The paid embedding model cost about 5 cents for about 2.4 million tokens.
 - API keys are read from the environment or typed in with `getpass`, never saved in the notebooks.
 
 **Biggest risk and fallback**
